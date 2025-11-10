@@ -1,0 +1,50 @@
+<div class="ngx-pagination">
+  <button
+    *ngIf="showFirstLast"
+    mat-icon-button
+    [disabled]="currentPage === 1"
+    (click)="firstPage()"
+    matTooltip="Primera página">
+    <mat-icon>first_page</mat-icon>
+  </button>
+
+  <button
+    *ngIf="showPrevNext"
+    mat-icon-button
+    [disabled]="currentPage === 1"
+    (click)="previousPage()"
+    matTooltip="Página anterior">
+    <mat-icon>chevron_left</mat-icon>
+  </button>
+
+  <button
+    *ngFor="let page of getPages()"
+    mat-button
+    [class.active]="page === currentPage"
+    (click)="goToPage(page)">
+    {{ page }}
+  </button>
+
+  <button
+    *ngIf="showPrevNext"
+    mat-icon-button
+    [disabled]="currentPage === totalPages"
+    (click)="nextPage()"
+    matTooltip="Página siguiente">
+    <mat-icon>chevron_right</mat-icon>
+  </button>
+
+  <button
+    *ngIf="showFirstLast"
+    mat-icon-button
+    [disabled]="currentPage === totalPages"
+    (click)="lastPage()"
+    matTooltip="Última página">
+    <mat-icon>last_page</mat-icon>
+  </button>
+
+  <span class="pagination-info">
+    Página {{ currentPage }} de {{ totalPages }} ({{ totalItems }} items)
+  </span>
+</div>
+

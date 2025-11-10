@@ -1,0 +1,20 @@
+<div *ngIf="show" class="ngx-loader" [class]="getLoaderClass()">
+  <div class="loader-content">
+    <div class="loader-spinner" *ngIf="type === 'spinner'">
+      <mat-spinner [diameter]="getSpinnerSize()" [color]="color" mode="indeterminate"></mat-spinner>
+    </div>
+    <div class="loader-dots" *ngIf="type === 'dots'">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="loader-bars" *ngIf="type === 'bars'">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <p *ngIf="text" class="loader-text">{{ text }}</p>
+  </div>
+</div>
+

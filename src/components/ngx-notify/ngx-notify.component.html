@@ -1,0 +1,10 @@
+<div *ngIf="show" class="ngx-notify" [class]="getNotificationClass()" [attr.data-position]="position">
+  <div class="notification-content">
+    <mat-icon class="notification-icon">{{ getIcon() }}</mat-icon>
+    <span class="notification-message">{{ message }}</span>
+    <button mat-icon-button class="notification-close" (click)="close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+</div>
+

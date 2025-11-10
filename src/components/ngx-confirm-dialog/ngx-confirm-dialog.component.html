@@ -1,0 +1,22 @@
+<div *ngIf="show" class="ngx-confirm-dialog-overlay" (click)="onCancel()">
+  <div class="ngx-confirm-dialog" (click)="$event.stopPropagation()">
+    <div class="dialog-header">
+      <h2>{{ title }}</h2>
+      <button mat-icon-button (click)="onCancel()" class="close-button">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+    <div class="dialog-content">
+      <p>{{ message }}</p>
+    </div>
+    <div class="dialog-actions">
+      <button mat-button (click)="onCancel()">
+        {{ cancelText }}
+      </button>
+      <button mat-raised-button [color]="confirmColor" (click)="onConfirm()">
+        {{ confirmText }}
+      </button>
+    </div>
+  </div>
+</div>
+
